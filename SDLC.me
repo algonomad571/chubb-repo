@@ -1,0 +1,217 @@
+# Software Development Life Cycle (SDLC)
+
+SDLC is a structured process to develop, test, deploy, and maintain software.
+
+## 1. SDLC Phases
+
+1. **Requirement Analysis**
+   - Understand user and business needs.
+   - Create the Software Requirements Specification (SRS).
+2. **Planning and Feasibility**
+   - Consider time, cost, resources, and risks.
+3. **System Design**
+   - Define the high-level design (HLD), low-level design (LLD), database, APIs, and user interface.
+4. **Implementation**
+   - Write code and use version control.
+5. **Testing**
+   - Find bugs and verify requirements.
+6. **Deployment**
+   - Release the software to production.
+7. **Maintenance**
+   - Fix issues, monitor, and improve the software.
+
+### Why SDLC?
+
+- Provides structured development.
+- Improves quality and reliability.
+- Helps control time, cost, and risks.
+- Helps meet user requirements.
+
+### Common SDLC Models
+
+- **Waterfall** — sequential phases.
+- **Agile** — iterative development and feedback.
+- **V-Model** — testing is mapped to development.
+- **Spiral** — repeated cycles with risk analysis.
+- **Prototype** — an early working model.
+
+**Key idea:** SDLC is continuous. Maintenance can create new requirements and start another cycle.
+
+## 2. Agile Methodology and Scrum
+
+### What is Agile?
+
+Agile is an iterative and incremental approach to software development. It focuses on delivering working software frequently, collecting feedback, and continuously improving.
+
+### Agile Manifesto: Four Core Values
+
+- Individuals and interactions over processes and tools.
+- Working software over comprehensive documentation.
+- Customer collaboration over contract negotiation.
+- Responding to change over following a plan.
+
+### Key Principles of Agile
+
+- Deliver working software frequently.
+- Welcome changing requirements.
+- Encourage continuous collaboration.
+- Maintain sustainable development.
+- Focus on technical excellence.
+- Reflect and improve regularly.
+- Keep customers and stakeholders involved.
+
+### What is Scrum?
+
+- Scrum is an Agile framework used to manage product development through short, fixed-length iterations called **Sprints**.
+- A Sprint is typically 1–4 weeks.
+- Agile is the broader approach; Scrum is one framework that implements Agile.
+
+### Scrum Framework (Workflow)
+
+**Product Backlog → Sprint Planning → Sprint Backlog → Sprint (1–4 weeks) → Sprint Review → Sprint Retrospective → Increment (usable product)**
+
+The **Daily Scrum** (15 minutes) takes place during the Sprint.
+
+### Scrum Roles (Accountabilities)
+
+- **Product Owner** — maximizes product value, manages the Product Backlog, and sets priorities.
+- **Scrum Master** — facilitates Scrum, removes impediments, and helps the team follow Agile practices.
+- **Developers** — build the product increment, write and test code, and deliver the Sprint Goal.
+
+### Scrum Artifacts
+
+- **Product Backlog** — ordered list of features, fixes, and improvements.
+- **Sprint Backlog** — items selected for the current Sprint and the plan to deliver them.
+- **Increment** — a usable, completed product at the end of a Sprint.
+
+### Key Scrum Events
+
+- **Sprint Planning** — decide what to build and set the Sprint Goal.
+- **Daily Scrum** — a 15-minute daily sync to inspect progress and address blockers.
+- **Sprint Review** — demo completed work and collect feedback.
+- **Sprint Retrospective** — reflect on the Sprint and find ways to improve.
+
+## 3. Planning Meeting in Agile (Sprint Planning)
+
+### What is it?
+
+Sprint Planning is a Scrum event held at the beginning of every Sprint to decide what to build, why it is valuable, and how the work will be done.
+
+### Purpose
+
+- Set a clear Sprint Goal.
+- Select Product Backlog items for the Sprint.
+- Create the Sprint Backlog (plan of work).
+- Align the team on scope and expectations.
+
+### Who Participates?
+
+- **Product Owner** — brings priorities and explains backlog items.
+- **Scrum Master** — facilitates the meeting.
+- **Developers** — estimate work, discuss approach, and create the plan.
+
+### Sprint Planning Process
+
+1. **Review Backlog** — the Product Owner presents high-priority items from the Product Backlog.
+2. **Clarify Requirements** — the team asks questions and discusses acceptance criteria.
+3. **Check Capacity** — consider team availability, holidays, and ongoing work.
+4. **Select Items** — choose backlog items that can be completed in the Sprint.
+5. **Define Sprint Goal** — agree on a single, clear objective for the Sprint.
+6. **Break into Tasks** — divide selected items into smaller, actionable tasks, with estimates.
+7. **Finalize Sprint Backlog** — commit to a list of work and a plan to deliver it.
+
+### Outputs of the Meeting
+
+- **Sprint Goal** — the main objective of the Sprint.
+- **Sprint Backlog** — selected user stories and tasks, with estimates.
+- **Shared understanding** — agreement about what will be built and how.
+
+### Duration
+
+- Maximum 8 hours for a 1-month Sprint.
+- Usually 1–2 hours for a 1–2 week Sprint, depending on scope.
+
+### Important Terms
+
+- **User Story** — a feature from the user's perspective (for example, “As an employee, I want to apply for leave”).
+- **Story Point** — a relative estimate of effort (for example, 1, 2, 3, 5, 8).
+- **Acceptance Criteria** — conditions for a story to be considered complete.
+- **Sprint Goal** — a short, clear objective for the Sprint.
+
+### Example
+
+- **Sprint duration:** 2 weeks
+- **Sprint Goal:** Enable employees to securely log in and view their profiles.
+
+| User Story | Priority | Estimate (Story Points) |
+|---|---|---:|
+| Employee Login | High | 5 |
+| Forgot Password | High | 3 |
+| View Profile | Medium | 5 |
+| Update Profile | Medium | 3 |
+
+### Key Takeaways
+
+- Sprint Planning happens at the start of every Sprint.
+- It decides what to build, why it is valuable, and how the work will be done.
+- It results in a Sprint Goal and Sprint Backlog.
+- It involves the entire Scrum Team.
+
+## 4. Daily Standup Meeting in Agile (Daily Scrum)
+
+### What is it?
+
+The Daily Standup (or Daily Scrum) is a short, time-boxed meeting held every working day during a Sprint to inspect progress toward the Sprint Goal and adapt the plan if needed.
+
+### Purpose
+
+- Keep the team aligned.
+- Track progress toward the Sprint Goal.
+- Identify and remove blockers early.
+- Adjust the plan if needed.
+- Encourage better collaboration within the team.
+
+### How It Works
+
+The team (Developers) meets daily during the Sprint for 15 minutes to inspect progress and align on the work.
+
+### Typical Three Questions (Common Practice)
+
+1. What did I work on yesterday?
+2. What am I planning to work on today?
+3. Am I facing any blockers or impediments?
+
+### Example
+
+- **Yesterday:** Implemented the login API and added unit tests.
+- **Today:** Work on the forgot-password flow and integrate email verification.
+- **Blocker:** Waiting for SMTP credentials from the infrastructure team.
+
+### Key Details
+
+- **Frequency:** Every working day.
+- **Duration:** 15 minutes.
+- **Participants:** Primarily Developers; the Product Owner or Scrum Master may join if needed.
+- **Format:** Short, focused, and centered on the Sprint Goal.
+
+### Best Practices
+
+- Keep it short (15 minutes or less).
+- Be clear and concise.
+- Focus on progress and blockers.
+- Avoid deep technical discussions; move them to a separate meeting.
+- Be prepared with your updates.
+- Stay aligned with the Sprint Goal.
+
+### Daily Standup vs. Status Meeting
+
+| Aspect | Daily Standup | Status Meeting |
+|---|---|---|
+| Purpose | Team coordination and adaptation | Reporting progress (often to management) |
+| Duration | 15 minutes or less | Can be longer |
+| Focus | Sprint Goal, progress, and blockers | Overall project status |
+| Participants | Developers (Product Owner/Scrum Master optional) | Team, leads, and management |
+
+### Key Takeaway
+
+The Daily Standup is a quick, focused sync to keep the team aligned, highlight progress, identify blockers, and ensure work stays on track with the Sprint Goal.
