@@ -1,0 +1,14 @@
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\OrderManagement\bin\Debug\net10.0\OrderManagement.exe
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\OrderManagement\bin\Debug\net10.0\OrderManagement.deps.json
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\OrderManagement\bin\Debug\net10.0\OrderManagement.runtimeconfig.json
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\OrderManagement\bin\Debug\net10.0\OrderManagement.dll
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\OrderManagement\bin\Debug\net10.0\OrderManagement.pdb
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\OrderManagement\obj\Debug\net10.0\OrderManagement.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\OrderManagement\obj\Debug\net10.0\OrderManagement.AssemblyInfoInputs.cache
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\OrderManagement\obj\Debug\net10.0\OrderManagement.AssemblyInfo.cs
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\OrderManagement\obj\Debug\net10.0\OrderManagement.csproj.CoreCompileInputs.cache
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\OrderManagement\obj\Debug\net10.0\OrderManagement.dll
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\OrderManagement\obj\Debug\net10.0\refint\OrderManagement.dll
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\OrderManagement\obj\Debug\net10.0\OrderManagement.pdb
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\OrderManagement\obj\Debug\net10.0\OrderManagement.genruntimeconfig.cache
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\OrderManagement\obj\Debug\net10.0\ref\OrderManagement.dll

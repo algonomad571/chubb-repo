@@ -1,0 +1,14 @@
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\Calculator\bin\Debug\net10.0-windows\Calculator.exe
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\Calculator\bin\Debug\net10.0-windows\Calculator.deps.json
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\Calculator\bin\Debug\net10.0-windows\Calculator.runtimeconfig.json
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\Calculator\bin\Debug\net10.0-windows\Calculator.dll
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\Calculator\bin\Debug\net10.0-windows\Calculator.pdb
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\Calculator\obj\Debug\net10.0-windows\Calculator.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\Calculator\obj\Debug\net10.0-windows\Calculator.AssemblyInfoInputs.cache
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\Calculator\obj\Debug\net10.0-windows\Calculator.AssemblyInfo.cs
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\Calculator\obj\Debug\net10.0-windows\Calculator.csproj.CoreCompileInputs.cache
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\Calculator\obj\Debug\net10.0-windows\Calculator.dll
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\Calculator\obj\Debug\net10.0-windows\refint\Calculator.dll
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\Calculator\obj\Debug\net10.0-windows\Calculator.pdb
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\Calculator\obj\Debug\net10.0-windows\Calculator.genruntimeconfig.cache
+C:\Users\muskan srivastav\Desktop\Chubb\Day 6\Calculator\obj\Debug\net10.0-windows\ref\Calculator.dll
