@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pratik Kulkarni — Senior Software Architect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="solution-architect.css" />
+</head>
+
+<body>
+  <div class="bg-wash" aria-hidden="true"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="topbar">
+      <a href="#top" class="brand">Pratik Kulkarni</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top" class="page-wrap">
+    <!-- LEFT COLUMN -->
+    <aside class="left-col">
+      <!-- Profile + About -->
+      <section id="about" class="card">
+        <div class="profile-top">
+          <img id="profile-img" class="profile-photo"
+            src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80"
+            alt="Pratik Kulkarni" />
+          <div>
+            <h1>Pratik Kulkarni</h1>
+            <div class="role-title">Senior Software Architect</div>
+            <div class="location-line">Bengaluru, India · 13+ yrs exp</div>
+          </div>
+        </div>
+        <p class="about-copy">
+          I design distributed backends, payment systems, and cloud platforms that stay reliable
+          under heavy load. Over the last 13 years, I have helped engineering teams untangle
+          legacy monoliths, simplify infrastructure, and ship predictable software without
+          unnecessary complexity.
+        </p>
+      </section>
+
+      <!-- Education -->
+      <section id="education" class="card">
+        <h2 class="section-title">Education</h2>
+        <div class="edu-item">
+          <div class="edu-deg">M.Tech, Computer Science</div>
+          <div class="edu-school">IIT Bombay</div>
+          <div class="edu-year">2011 — 2013 · Distributed Systems</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-deg">B.Tech, Computer Engineering</div>
+          <div class="edu-school">NIT Surathkal</div>
+          <div class="edu-year">2007 — 2011 · First Class Distinction</div>
+        </div>
+        <div class="cert-row">
+          <span class="cert-pill">AWS SA Professional</span>
+          <span class="cert-pill">CKA</span>
+          <span class="cert-pill">TOGAF 9</span>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="card">
+        <h2 class="section-title">Contact</h2>
+        <ul class="contact-list">
+          <li>
+            <span class="contact-key">Email</span>
+            <a class="contact-val" href="mailto:pratik.kulkarni@kulkarnitech.in">pratik.kulkarni@kulkarnitech.in</a>
+          </li>
+          <li>
+            <span class="contact-key">LinkedIn</span>
+            <a class="contact-val" href="https://linkedin.com" target="_blank"
+              rel="noopener noreferrer">linkedin.com/in/pratikkulkarni</a>
+          </li>
+          <li>
+            <span class="contact-key">GitHub</span>
+            <a class="contact-val" href="https://github.com" target="_blank"
+              rel="noopener noreferrer">github.com/pkulkarni</a>
+          </li>
+          <li>
+            <span class="contact-key">Location</span>
+            <span class="contact-val">Indiranagar, Bengaluru</span>
+          </li>
+        </ul>
+      </section>
+    </aside>
+
+    <!-- RIGHT COLUMN -->
+    <div class="right-col">
+      <!-- Experience -->
+      <section id="experience" class="card">
+        <h2 class="section-title">Experience</h2>
+        <div class="exp-list">
+          <article class="exp-item">
+            <div class="exp-top">
+              <div class="exp-role">Senior Software Architect</div>
+              <div class="exp-period">2021 — Present</div>
+            </div>
+            <div class="exp-org">PaySettle Financial · Bengaluru</div>
+            <ul class="exp-points">
+              <li>Designed the multi-region UPI &amp; card settlement engine on AWS EKS and Kafka, handling 40M+ daily
+                transactions at 99.99% uptime.</li>
+              <li>Cut p99 API latency by 38% and lowered cloud spend by ₹9.5 Cr/year through workload batching and
+                storage tiering.</li>
+            </ul>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-top">
+              <div class="exp-role">Lead Solutions Architect</div>
+              <div class="exp-period">2017 — 2021</div>
+            </div>
+            <div class="exp-org">Kaveri Cloud Platforms · Hyderabad</div>
+            <ul class="exp-points">
+              <li>Led migration of a legacy Java monolith into 22 domain-bounded Go and Spring Boot services with zero
+                downtime.</li>
+              <li>Standardized OpenTelemetry tracing and SLO alerting across 8 squads, reducing incident MTTR from 45
+                min to 10 min.</li>
+            </ul>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-top">
+              <div class="exp-role">Senior Backend Engineer</div>
+              <div class="exp-period">2013 — 2017</div>
+            </div>
+            <div class="exp-org">Deccan Commerce · Pune</div>
+            <ul class="exp-points">
+              <li>Built high-concurrency inventory and checkout APIs sustaining 15,000+ req/sec during festive sale
+                peaks.</li>
+              <li>Introduced Redis distributed locks and idempotent Kafka consumers to eliminate duplicate order
+                processing.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" class="card">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-matrix">
+          <div class="skill-group">
+            <h3>Architecture &amp; Design</h3>
+            <div class="tags">
+              <span class="tag">Distributed Systems</span>
+              <span class="tag">Event-Driven</span>
+              <span class="tag">Domain-Driven Design</span>
+              <span class="tag">API Gateways</span>
+              <span class="tag">Multi-Region HA</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Cloud &amp; Infrastructure</h3>
+            <div class="tags">
+              <span class="tag">AWS (EKS, RDS, Lambda)</span>
+              <span class="tag">Kubernetes</span>
+              <span class="tag">Terraform</span>
+              <span class="tag">Docker</span>
+              <span class="tag">GitHub Actions</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Languages &amp; Frameworks</h3>
+            <div class="tags">
+              <span class="tag">Go (Golang)</span>
+              <span class="tag">Java / Spring Boot</span>
+              <span class="tag">TypeScript / Node.js</span>
+              <span class="tag">Python</span>
+              <span class="tag">gRPC / REST</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Data &amp; Observability</h3>
+            <div class="tags">
+              <span class="tag">Apache Kafka</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Redis Cluster</span>
+              <span class="tag">OpenTelemetry</span>
+              <span class="tag">Prometheus &amp; Grafana</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Message -->
+      <section class="card">
+        <h2 class="section-title">Send a Message</h2>
+        <form class="note-form" id="contact-form">
+          <input type="text" name="name" placeholder="Your name" required />
+          <input type="email" name="email" placeholder="Your email" required />
+          <input type="text" name="message" placeholder="Brief note or inquiry..." required />
+          <button type="submit" class="btn-send">Send Note</button>
+        </form>
+        <div class="form-msg" id="form-msg" role="status" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Monogram fallback if photo fails to load
+    const img = document.getElementById("profile-img");
+    img.addEventListener("error", () => {
+      img.src =
+        "data:image/svg+xml;utf8," +
+        encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+            <rect width="160" height="160" fill="#eae8e1"/>
+            <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
+              font-family="Georgia, serif" font-size="52" font-weight="600" fill="#1e3a5f">PK</text>
+          </svg>`
+        );
+    });
+
+    // Simple form feedback
+    const form = document.getElementById("contact-form");
+    const msgEl = document.getElementById("form-msg");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const sender = form.elements["name"].value.trim();
+      msgEl.textContent = `Thanks${sender ? ", " + sender : ""}. Your message has been received.`;
+      form.reset();
+    });
+
+    // Subtle drifting dot-matrix / architectural background
+    const canvas = document.getElementById("bg-canvas");
+    const ctx = canvas.getContext("2d");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!reduced && ctx) {
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+      let offset = 0;
+
+      window.addEventListener("resize", () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        const spacing = 36;
+        offset = (offset + 0.12) % spacing;
+
+        ctx.fillStyle = "rgba(24, 24, 27, 0.08)";
+        for (let x = -spacing + offset; x < w + spacing; x += spacing) {
+          for (let y = -spacing + offset; y < h + spacing; y += spacing) {
+            ctx.fillRect(x, y, 1.3, 1.3);
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+
+      draw();
+    }
+  </script>
+</body>
+
+</html>
