@@ -1,0 +1,85 @@
+<div class="form-container">
+  <h2>Employee Registration Form</h2>
+
+  <form [formGroup]="employeeForm" (ngSubmit)="registerEmployee()">
+    <div class="form-group">
+      <label for="name">Full Name</label>
+      <input id="name" type="text" formControlName="name" placeholder="Enter full name" />
+      @if (employeeForm.get('name')?.invalid && (employeeForm.get('name')?.touched || submitted)) {
+      <div class="error">
+        @if (employeeForm.get('name')?.errors?.['required']) {
+        <span>Name is required.</span>
+        }
+        @if (employeeForm.get('name')?.errors?.['minlength']) {
+        <span>Name must be at least 3 characters.</span>
+        }
+      </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" placeholder="Enter email address" />
+      @if (
+      employeeForm.get('email')?.invalid && (employeeForm.get('email')?.touched || submitted)
+      ) {
+      <div class="error">
+        @if (employeeForm.get('email')?.errors?.['required']) {
+        <span>Email is required.</span>
+        }
+        @if (employeeForm.get('email')?.errors?.['email']) {
+        <span>Please enter a valid email address.</span>
+        }
+      </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="department">Department</label>
+      <select id="department" formControlName="department">
+        <option value="">-- Select Department --</option>
+        <option value="IT">IT</option>
+        <option value="HR">HR</option>
+        <option value="Finance">Finance</option>
+        <option value="Operations">Operations</option>
+      </select>
+      @if (
+      employeeForm.get('department')?.invalid &&
+      (employeeForm.get('department')?.touched || submitted)
+      ) {
+      <div class="error">
+        <span>Department is required.</span>
+      </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="salary">Salary</label>
+      <input id="salary" type="number" formControlName="salary" placeholder="Enter salary" />
+      @if (
+      employeeForm.get('salary')?.invalid && (employeeForm.get('salary')?.touched || submitted)
+      ) {
+      <div class="error">
+        @if (employeeForm.get('salary')?.errors?.['required']) {
+        <span>Salary is required.</span>
+        }
+        @if (employeeForm.get('salary')?.errors?.['min']) {
+        <span>Salary must be at least 10,000.</span>
+        }
+      </div>
+      }
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="employeeForm.invalid">Register</button>
+      <button type="button" class="secondary" (click)="resetForm()">Reset</button>
+    </div>
+  </form>
+
+  @if (submitted) {
+  <div class="summary">
+    <h3>Registration Successful</h3>
+    <pre>{{ employeeForm.value | json }}</pre>
+  </div>
+  }
+</div>
