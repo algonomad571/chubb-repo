@@ -1,0 +1,143 @@
+<div class="page">
+  <div class="layout">
+    <section class="card">
+      <div class="card-header">
+        <span class="badge">Reactive Forms • Nested FormArray</span>
+        <h2>Purchase Order</h2>
+        <p class="subtitle">Add products with price and quantity to calculate your order total live.</p>
+      </div>
+
+      <form [formGroup]="orderForm" (ngSubmit)="submitOrder()">
+        <div class="field">
+          <label for="customerName">Customer Name</label>
+          <input
+            id="customerName"
+            type="text"
+            formControlName="customerName"
+            placeholder="e.g. Rohan Verma"
+          />
+          @if (orderForm.controls.customerName.invalid && orderForm.controls.customerName.touched) {
+            <span class="error-text">Customer name is required.</span>
+          }
+        </div>
+
+        <div class="products-section">
+          <div class="section-header">
+            <h3>Products</h3>
+            <span class="count-pill">{{ products.length }} items</span>
+          </div>
+
+          <div formArrayName="products" class="products-list">
+            @for (product of products.controls; track product) {
+              <div class="product-card" [formGroupName]="$index">
+                <div class="product-header">
+                  <div class="product-title">
+                    <span class="product-index">{{ $index + 1 }}</span>
+                    <span class="product-label">Product {{ $index + 1 }}</span>
+                  </div>
+
+                  <div class="product-meta">
+                    <span class="subtotal">
+                      ₹{{
+                        (product.controls.price.value ?? 0) *
+                          (product.controls.quantity.value ?? 0)
+                      }}
+                    </span>
+                    <button
+                      type="button"
+                      class="btn btn-remove"
+                      (click)="removeProduct($index)"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+
+                <div class="product-grid">
+                  <div class="field-sm">
+                    <label [attr.for]="'name-' + $index">Product Name</label>
+                    <input
+                      [id]="'name-' + $index"
+                      type="text"
+                      formControlName="name"
+                      placeholder="e.g. Laptop"
+                    />
+                  </div>
+
+                  <div class="field-sm">
+                    <label [attr.for]="'price-' + $index">Price (₹)</label>
+                    <input
+                      [id]="'price-' + $index"
+                      type="number"
+                      formControlName="price"
+                      min="1"
+                      placeholder="0"
+                    />
+                  </div>
+
+                  <div class="field-sm">
+                    <label [attr.for]="'qty-' + $index">Quantity</label>
+                    <input
+                      [id]="'qty-' + $index"
+                      type="number"
+                      formControlName="quantity"
+                      min="1"
+                      placeholder="1"
+                    />
+                  </div>
+                </div>
+              </div>
+            } @empty {
+              <div class="empty-state">No products added yet. Click “+ Add Product” to start.</div>
+            }
+          </div>
+
+          <button type="button" class="btn btn-add" (click)="addProduct()">+ Add Product</button>
+        </div>
+
+        <div class="actions">
+          <button
+            type="submit"
+            class="btn btn-submit"
+            [disabled]="orderForm.invalid || products.length === 0"
+          >
+            Submit Order • ₹{{ totalAmount }}
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="summary-card">
+      <div class="summary-header">
+        <h3>Order Summary</h3>
+        <span
+          class="status-pill"
+          [class.valid]="orderForm.valid && products.length > 0"
+          [class.invalid]="orderForm.invalid || products.length === 0"
+        >
+          @if (orderForm.valid && products.length > 0) {
+            Ready
+          } @else {
+            Incomplete
+          }
+        </span>
+      </div>
+
+      <div class="stats">
+        <div class="stat-row">
+          <span>Total Products</span>
+          <strong>{{ products.length }}</strong>
+        </div>
+        <div class="stat-row total-row">
+          <span>Total Amount</span>
+          <strong>₹{{ totalAmount }}</strong>
+        </div>
+      </div>
+
+      <div class="json-section">
+        <h4>Live Form Data</h4>
+        <pre class="json-box">{{ orderForm.value | json }}</pre>
+      </div>
+    </aside>
+  </div>
+</div>
