@@ -1,0 +1,144 @@
+<h2>Exercise 2: Student Grades</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Marks</th>
+      <th>Grade</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (student of students; track student.name) {
+    <tr>
+      <td>{{ student.name }}</td>
+      <td>{{ student.marks }}</td>
+      <td>
+        @if (student.marks >= 90) {
+        A+
+        } @else if (student.marks >= 75) {
+        A
+        } @else if (student.marks >= 60) {
+        B
+        } @else if (student.marks >= 35) {
+        C
+        } @else {
+        Fail
+        }
+      </td>
+    </tr>
+    }
+  </tbody>
+</table>
+
+<h2>Exercise 3: Product Stock Status</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Stock</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (product of products; track product.id) {
+    <tr>
+      <td>{{ product.id }}</td>
+      <td>{{ product.name }}</td>
+      <td>{{ product.stock }}</td>
+      <td>
+        @if (product.stock > 5) {
+        <span style="color: green">In Stock</span>
+        } @else if (product.stock >= 1) {
+        <span style="color: orange">Low Stock</span>
+        } @else {
+        <span style="color: red">Out of Stock</span>
+        }
+      </td>
+      <td>
+        <button [disabled]="product.stock === 0">Purchase</button>
+      </td>
+    </tr>
+    }
+  </tbody>
+</table>
+
+<h2> Exercise4: Day of the Week</h2>
+
+<div>
+  @for(num of [1,2,3,4,5,6,7]; track num){
+  <button (click)="setDay(num)">{{num}}</button>
+  }
+</div>
+
+<p>
+  Day {{ day }}:
+  @switch (day) {
+  @case (1) {
+  Monday
+  }
+  @case (2) {
+  Tuesday
+  }
+  @case (3) {
+  Wednesday
+  }
+  @case (4) {
+  Thursday
+  }
+  @case (5) {
+  Friday
+  }
+  @case (6) {
+  Saturday
+  }
+  @case (7) {
+  Sunday
+  }
+  @default {
+  Invalid Day
+  }
+  }
+</p>
+
+<h2>Exercise 5: City Management</h2>
+
+<button (click)="toggleCities()">
+  @if (showCities) {
+  Hide Cities
+  } @else {
+  Show Cities
+  }
+</button>
+
+<button (click)="clearAll()" [disabled]="cities.length === 0">Clear All</button>
+
+@if (showCities) {
+<table>
+  <thead>
+    <tr>
+      <th>S.No</th>
+      <th>City</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (city of cities; track city) {
+    <tr>
+      <td>{{ $index + 1 }}</td>
+      <td>{{ city }}</td>
+      <td>
+        <button (click)="deleteCity($index)">Delete</button>
+      </td>
+    </tr>
+    } @empty {
+    <tr>
+      <td colspan="3">No cities available</td>
+    </tr>
+    }
+  </tbody>
+</table>
+}
