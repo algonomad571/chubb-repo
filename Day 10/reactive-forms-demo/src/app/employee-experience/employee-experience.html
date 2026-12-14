@@ -1,0 +1,134 @@
+<div class="page">
+  <div class="card">
+    <div class="card-header">
+      <h2>Employee Work Experience</h2>
+    </div>
+
+    <form [formGroup]="experienceForm" (ngSubmit)="submitForm()" class="card-body">
+      <div class="field">
+        <label for="employeeName">Employee Name</label>
+        <input
+          id="employeeName"
+          type="text"
+          formControlName="employeeName"
+          placeholder="e.g. Vikram Rao"
+        />
+        @if (
+          experienceForm.controls.employeeName.invalid &&
+          experienceForm.controls.employeeName.touched
+        ) {
+          <span class="error-text">Employee name is required.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="e.g. vikram@example.com"
+        />
+        @if (experienceForm.controls.email.invalid && experienceForm.controls.email.touched) {
+          <span class="error-text">
+            @if (experienceForm.controls.email.errors?.['required']) {
+              Email is required.
+            } @else {
+              Please enter a valid email address.
+            }
+          </span>
+        }
+      </div>
+
+      <div formArrayName="experiences" class="experience-list">
+        @for (exp of experiences.controls; track exp) {
+          <div class="experience-card" [formGroupName]="$index">
+            <div class="experience-header">
+              <span class="experience-title">Experience {{ $index + 1 }}</span>
+              <button
+                type="button"
+                class="btn-remove"
+                (click)="removeExperience($index)"
+              >
+                Remove
+              </button>
+            </div>
+
+            <div class="field">
+              <label [attr.for]="'company-' + $index">Company Name</label>
+              <input
+                [id]="'company-' + $index"
+                type="text"
+                formControlName="companyName"
+                placeholder="e.g. Infosys"
+              />
+            </div>
+
+            <div class="field">
+              <label [attr.for]="'designation-' + $index">Designation</label>
+              <input
+                [id]="'designation-' + $index"
+                type="text"
+                formControlName="designation"
+                placeholder="e.g. Software Engineer"
+              />
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label [attr.for]="'years-' + $index">Years of Experience</label>
+                <input
+                  [id]="'years-' + $index"
+                  type="number"
+                  formControlName="years"
+                  min="0"
+                  placeholder="0"
+                />
+              </div>
+
+              <div class="field">
+                <label [attr.for]="'salary-' + $index">Previous Salary</label>
+                <input
+                  [id]="'salary-' + $index"
+                  type="number"
+                  formControlName="previousSalary"
+                  min="0"
+                  placeholder="0"
+                />
+              </div>
+            </div>
+          </div>
+        } @empty {
+          <div class="empty-state">No work experience added. Click “+ Add Experience” below.</div>
+        }
+      </div>
+
+      <button type="button" class="btn-add" (click)="addExperience()">+ Add Experience</button>
+
+      <div class="summary">
+        <div class="summary-row">
+          <span>Total Companies</span>
+          <strong>{{ experiences.length }}</strong>
+        </div>
+        <div class="summary-row">
+          <span>Total Experience</span>
+          <strong>{{ totalExperience }} Years</strong>
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        class="btn-submit"
+        [disabled]="experienceForm.invalid || experiences.length === 0"
+      >
+        Submit
+      </button>
+
+      @if (submitted) {
+        <div class="success-banner">
+          Submitted {{ experiences.length }} experience(s) — {{ totalExperience }} Years total.
+        </div>
+      }
+    </form>
+  </div>
+</div>

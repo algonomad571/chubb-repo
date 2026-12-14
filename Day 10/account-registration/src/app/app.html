@@ -1,0 +1,99 @@
+<div class="page">
+  <div class="card">
+    <div class="card-header">
+      <h2>Account Registration</h2>
+    </div>
+
+    <form [formGroup]="registrationForm" (ngSubmit)="onRegister()" class="card-body">
+      <div class="field">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          placeholder="e.g. rahul_sharma"
+          [class.invalid-input]="username.invalid && (username.dirty || username.touched || submitted)"
+        />
+        @if (username.invalid && (username.dirty || username.touched || submitted)) {
+          <div class="error-list">
+            @if (username.errors?.['required']) {
+              <span class="error-text">Username is required.</span>
+            }
+            @if (username.errors?.['minlength']) {
+              <span class="error-text">Username must be at least 4 characters.</span>
+            }
+            @if (username.errors?.['noSpaces']) {
+              <span class="error-text">Username cannot contain spaces.</span>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Sample Password</label>
+        <input
+          id="password"
+          type="text"
+          formControlName="password"
+          placeholder="Enter sample password"
+          [class.invalid-input]="password.invalid && (password.dirty || password.touched || submitted)"
+        />
+        @if (password.invalid && (password.dirty || password.touched || submitted)) {
+          <div class="error-list">
+            @if (password.errors?.['required']) {
+              <span class="error-text">Password is required.</span>
+            }
+            @if (password.errors?.['minlength']) {
+              <span class="error-text">Password must be at least 6 characters.</span>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="field">
+        <label for="confirmPassword">Confirm Sample Password</label>
+        <input
+          id="confirmPassword"
+          type="text"
+          formControlName="confirmPassword"
+          placeholder="Re-enter sample password"
+          [class.invalid-input]="
+            (confirmPassword.invalid || registrationForm.errors?.['passwordMismatch']) &&
+            (confirmPassword.dirty || confirmPassword.touched || submitted)
+          "
+        />
+        @if (confirmPassword.dirty || confirmPassword.touched || submitted) {
+          <div class="error-list">
+            @if (confirmPassword.errors?.['required']) {
+              <span class="error-text">Please confirm your password.</span>
+            } @else if (registrationForm.errors?.['passwordMismatch']) {
+              <span class="error-text">⊗ Passwords do not match.</span>
+            }
+          </div>
+        }
+      </div>
+
+      <button
+        type="submit"
+        class="btn-register"
+        [disabled]="registrationForm.invalid"
+      >
+        Register
+      </button>
+
+      @if (successMessage) {
+        <div class="success-banner">{{ successMessage }}</div>
+      }
+
+      <div class="status-row">
+        <span>Form Status</span>
+        <strong
+          [class.status-valid]="registrationForm.valid"
+          [class.status-invalid]="registrationForm.invalid"
+        >
+          {{ registrationForm.status }}
+        </strong>
+      </div>
+    </form>
+  </div>
+</div>
