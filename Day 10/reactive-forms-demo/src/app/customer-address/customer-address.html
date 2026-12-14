@@ -1,0 +1,50 @@
+<div class="card">
+    <div class="card-header">
+        <h2>Customer Address Management</h2>
+    </div>
+
+    <form [formGroup]="customerForm" class="card-body">
+        <div class="field">
+            <label for="customerName">Customer Name</label>
+            <input id="customerName" type="text" formControlName="customerName" placeholder="Enter customer name" />
+        </div>
+
+        <div class="field">
+            <label for="mobileNumber">Mobile Number</label>
+            <input id="mobileNumber" type="text" formControlName="mobileNumber"
+                placeholder="Enter 10-digit mobile number" />
+        </div>
+
+        <hr class="divider" />
+
+        <h3>Customer Addresses</h3>
+
+        <div formArrayName="addresses" class="address-list">
+            @for (address of addresses.controls; track address) {
+            <div class="address-card">
+                <div class="address-header">
+                    <label>Address {{ $index + 1 }}</label>
+                    <button type="button" class="btn-remove" (click)="removeAddress($index)">
+                        🗑 Remove
+                    </button>
+                </div>
+                <textarea rows="2" [formControlName]="$index" placeholder="Enter address"></textarea>
+            </div>
+            } @empty {
+            <p class="empty-text">No addresses added.</p>
+            }
+        </div>
+
+        <div class="actions">
+            <button type="button" class="btn-add" (click)="addAddress()" [disabled]="addresses.length >= maxAddresses">
+                + Add Address
+            </button>
+
+            <button type="button" class="btn-clear" (click)="clearAll()" [disabled]="addresses.length === 0">
+                Clear All
+            </button>
+        </div>
+
+        <p class="total">Total Addresses: {{ addresses.length }} / {{ maxAddresses }}</p>
+    </form>
+</div>
