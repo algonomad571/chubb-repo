@@ -1,0 +1,25 @@
+<main class="page">
+  <section class="outer-card" aria-label="Countdown Timer">
+    <div class="inner-card">
+      <h1 class="title">Countdown Timer</h1>
+
+      <div class="time-display" aria-live="polite" aria-atomic="true">
+        {{ formattedTime() }}
+      </div>
+
+      <p class="status-text">{{ status() }}</p>
+
+      <div class="controls">
+        <button type="button" class="btn btn-start" (click)="startTimer()">
+          Start Timer
+        </button>
+        <button type="button" class="btn btn-stop" (click)="stopTimer()">
+          Stop Timer
+        </button>
+        <button type="button" class="btn btn-reset" (click)="resetTimer()">
+          Reset Timer
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
