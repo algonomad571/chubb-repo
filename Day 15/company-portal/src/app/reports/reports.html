@@ -1,0 +1,13 @@
+<section class="card">
+  <h1>Reports</h1>
+  <p class="badge">Protected Route — Authenticated Access Only</p>
+
+  <ul class="report-list">
+    @for (report of reports; track report.title) {
+      <li>
+        <strong>{{ report.title }}</strong>
+        <span>{{ report.owner }} • Updated {{ report.updated }}</span>
+      </li>
+    }
+  </ul>
+</section>

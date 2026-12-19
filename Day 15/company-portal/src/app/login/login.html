@@ -1,0 +1,36 @@
+<section class="login-card">
+  <h1>Sign In</h1>
+  <p class="subtitle">Authenticate with DummyJSON to access Payroll and Reports.</p>
+
+  <form (submit)="$event.preventDefault(); login(username.value, password.value)">
+    <label for="username">Username</label>
+    <input
+      id="username"
+      #username
+      type="text"
+      placeholder="e.g. emilys"
+      value="emilys"
+      required
+    />
+
+    <label for="password">Password</label>
+    <input
+      id="password"
+      #password
+      type="password"
+      placeholder="e.g. emilyspass"
+      value="emilyspass"
+      required
+    />
+
+    <button type="submit">Login</button>
+  </form>
+
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+
+  <p class="hint">
+    Test credentials: <code>emilys</code> / <code>emilyspass</code>
+  </p>
+</section>

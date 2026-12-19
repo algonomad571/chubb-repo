@@ -1,0 +1,25 @@
+<section class="card">
+  <h1>Payroll</h1>
+  <p class="badge">Protected Route — Authenticated Access Only</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Employee</th>
+        <th>Department</th>
+        <th>Amount</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of records; track row.employee) {
+        <tr>
+          <td>{{ row.employee }}</td>
+          <td>{{ row.department }}</td>
+          <td>{{ row.amount }}</td>
+          <td>{{ row.status }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>
