@@ -1,0 +1,40 @@
+<section class="admin-panel">
+  <h2>Admin Console</h2>
+  <p class="badge">Protected by authGuard + adminGuard</p>
+  <p class="subtitle">Manage every ticket across all departments.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Issue</th>
+          <th>Created By</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Admin Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (ticket of allTickets(); track ticket.id) {
+          <tr>
+            <td>{{ ticket.id }}</td>
+            <td>{{ ticket.issue }}</td>
+            <td>{{ ticket.createdBy }}</td>
+            <td>{{ ticket.priority }}</td>
+            <td>{{ ticket.status }}</td>
+            <td>
+              @if (ticket.status === 'Open') {
+                <button type="button" class="btn-resolve" (click)="resolveTicket(ticket.id)">
+                  Resolve
+                </button>
+              } @else {
+                <span class="done-text">Closed</span>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

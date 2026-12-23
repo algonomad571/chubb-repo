@@ -1,0 +1,94 @@
+<div class="page-header">
+  <div>
+    <h2 class="page-title">Members</h2>
+    <p class="page-subtitle">Register library patrons and review their active borrowing status.</p>
+  </div>
+</div>
+
+@if (feedback(); as msg) {
+  <div
+    class="alert"
+    [class.alert-success]="msg.type === 'success'"
+    [class.alert-error]="msg.type === 'error'"
+    role="status"
+  >
+    {{ msg.text }}
+  </div>
+}
+
+<section class="card mb-4">
+  <h3 class="card-title">Register New Member</h3>
+  <form [formGroup]="memberForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="form-grid">
+      <div class="field">
+        <label for="member-name">Full Name</label>
+        <input id="member-name" type="text" formControlName="name" placeholder="e.g. Meera Krishnan" />
+        @if (memberForm.controls.name.touched && memberForm.controls.name.invalid) {
+          <span class="field-error">Full name is required (min 2 characters).</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="member-email">Email Address</label>
+        <input
+          id="member-email"
+          type="email"
+          formControlName="email"
+          placeholder="meera@example.com"
+        />
+        @if (memberForm.controls.email.touched && memberForm.controls.email.invalid) {
+          <span class="field-error">Enter a valid email address.</span>
+        }
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Add Member</button>
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <h3 class="card-title">Directory ({{ library.totalMembers() }})</h3>
+  @if (library.members().length === 0) {
+    <p class="empty-state">No members registered yet.</p>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Member ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Joined</th>
+            <th>Active Loans</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (member of library.members(); track member.id) {
+            <tr>
+              <td class="mono">{{ member.membershipId }}</td>
+              <td><strong>{{ member.name }}</strong></td>
+              <td>{{ member.email }}</td>
+              <td class="mono">{{ member.joinedDate }}</td>
+              <td>
+                @let count = library.getActiveLoanCountForMember(member.id);
+                @if (count > 0) {
+                  <span class="badge badge-warning">{{ count }} borrowed</span>
+                } @else {
+                  <span class="badge badge-success">None</span>
+                }
+              </td>
+              <td>
+                <button type="button" class="btn btn-danger btn-sm" (click)="onDelete(member)">
+                  Remove
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

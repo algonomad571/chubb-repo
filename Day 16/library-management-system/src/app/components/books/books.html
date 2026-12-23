@@ -1,0 +1,162 @@
+<div class="page-header">
+  <div>
+    <h2 class="page-title">Books Catalog</h2>
+    <p class="page-subtitle">Add, update, search, and manage book inventory.</p>
+  </div>
+</div>
+
+@if (feedback(); as msg) {
+  <div
+    class="alert"
+    [class.alert-success]="msg.type === 'success'"
+    [class.alert-error]="msg.type === 'error'"
+    role="status"
+  >
+    {{ msg.text }}
+  </div>
+}
+
+<section class="card mb-4">
+  <h3 class="card-title">{{ editingBookId() ? 'Edit Book' : 'Add New Book' }}</h3>
+  <form [formGroup]="bookForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="form-grid">
+      <div class="field">
+        <label for="book-title">Title</label>
+        <input id="book-title" type="text" formControlName="title" placeholder="e.g. Clean Architecture" />
+        @if (bookForm.controls.title.touched && bookForm.controls.title.invalid) {
+          <span class="field-error">Title is required (min 2 characters).</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="book-author">Author</label>
+        <input id="book-author" type="text" formControlName="author" placeholder="e.g. Robert C. Martin" />
+        @if (bookForm.controls.author.touched && bookForm.controls.author.invalid) {
+          <span class="field-error">Author is required (min 2 characters).</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="book-isbn">ISBN</label>
+        <input id="book-isbn" type="text" formControlName="isbn" placeholder="978-..." />
+        @if (bookForm.controls.isbn.touched && bookForm.controls.isbn.invalid) {
+          <span class="field-error">Valid ISBN is required.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="book-category">Category</label>
+        <select id="book-category" formControlName="category">
+          @for (cat of categories; track cat) {
+            <option [value]="cat">{{ cat }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="book-year">Published Year</label>
+        <input id="book-year" type="number" formControlName="publishedYear" />
+        @if (bookForm.controls.publishedYear.touched && bookForm.controls.publishedYear.invalid) {
+          <span class="field-error">Enter a year between 1450 and 2100.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="book-copies">Total Copies</label>
+        <input id="book-copies" type="number" formControlName="totalCopies" min="1" />
+        @if (bookForm.controls.totalCopies.touched && bookForm.controls.totalCopies.invalid) {
+          <span class="field-error">Must be at least 1 copy.</span>
+        }
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">
+        {{ editingBookId() ? 'Save Changes' : 'Add Book' }}
+      </button>
+      @if (editingBookId()) {
+        <button type="button" class="btn btn-secondary" (click)="cancelEdit()">Cancel</button>
+      }
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <div class="toolbar">
+    <h3 class="card-title toolbar-title">
+      Inventory ({{ filteredBooks().length }} {{ filteredBooks().length === 1 ? 'book' : 'books' }})
+    </h3>
+    <div class="filters">
+      <input
+        type="search"
+        class="search-input"
+        placeholder="Search title, author, or ISBN..."
+        [value]="searchQuery()"
+        (input)="onSearchInput($event)"
+        aria-label="Search books"
+      />
+      <select
+        class="category-select"
+        [value]="selectedCategory()"
+        (change)="onCategoryChange($event)"
+        aria-label="Filter by category"
+      >
+        <option value="All">All Categories</option>
+        @for (cat of categories; track cat) {
+          <option [value]="cat">{{ cat }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  @if (filteredBooks().length === 0) {
+    <p class="empty-state">No books match your search criteria.</p>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Title &amp; Author</th>
+            <th>ISBN</th>
+            <th>Category</th>
+            <th>Year</th>
+            <th>Availability</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (book of filteredBooks(); track book.id) {
+            <tr>
+              <td>
+                <strong>{{ book.title }}</strong>
+                <div class="text-muted">{{ book.author }}</div>
+              </td>
+              <td class="mono">{{ book.isbn }}</td>
+              <td><span class="badge badge-primary">{{ book.category }}</span></td>
+              <td>{{ book.publishedYear }}</td>
+              <td>
+                @if (book.availableCopies > 0) {
+                  <span class="badge badge-success">
+                    {{ book.availableCopies }} / {{ book.totalCopies }} available
+                  </span>
+                } @else {
+                  <span class="badge badge-danger">0 / {{ book.totalCopies }} out</span>
+                }
+              </td>
+              <td>
+                <div class="actions-cell">
+                  <button type="button" class="btn btn-secondary btn-sm" (click)="startEdit(book)">
+                    Edit
+                  </button>
+                  <button type="button" class="btn btn-danger btn-sm" (click)="onDelete(book)">
+                    Delete
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

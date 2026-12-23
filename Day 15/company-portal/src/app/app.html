@@ -5,6 +5,7 @@
     <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
     <a routerLink="/payroll" routerLinkActive="active">Payroll</a>
     <a routerLink="/reports" routerLinkActive="active">Reports</a>
+    <a routerLink="/admin" routerLinkActive="active">Admin</a>
 
     @if (auth.isLoggedIn()) {
       <button type="button" class="logout-btn" (click)="logout()">Logout</button>

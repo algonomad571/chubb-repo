@@ -1,0 +1,25 @@
+<section class="summary">
+  <h3>Ticket Summary</h3>
+  <p class="subtitle">
+    Counts reflect the tickets visible to your current role (<strong>{{ auth.role() }}</strong>).
+  </p>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="label">Total Visible</span>
+      <strong class="value">{{ totalCount() }}</strong>
+    </div>
+    <div class="stat-card">
+      <span class="label">Open</span>
+      <strong class="value open">{{ openCount() }}</strong>
+    </div>
+    <div class="stat-card">
+      <span class="label">Resolved</span>
+      <strong class="value resolved">{{ resolvedCount() }}</strong>
+    </div>
+    <div class="stat-card">
+      <span class="label">High Priority</span>
+      <strong class="value high">{{ highPriorityCount() }}</strong>
+    </div>
+  </div>
+</section>

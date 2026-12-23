@@ -1,0 +1,140 @@
+<div class="page-header">
+  <div>
+    <h2 class="page-title">Loans &amp; Returns</h2>
+    <p class="page-subtitle">Issue available books to members and process returns.</p>
+  </div>
+</div>
+
+@if (feedback(); as msg) {
+  <div
+    class="alert"
+    [class.alert-success]="msg.type === 'success'"
+    [class.alert-error]="msg.type === 'error'"
+    role="status"
+  >
+    {{ msg.text }}
+  </div>
+}
+
+<section class="card mb-4">
+  <h3 class="card-title">Issue a Book</h3>
+  <form [formGroup]="loanForm" (ngSubmit)="onIssueBook()" novalidate>
+    <div class="form-grid">
+      <div class="field">
+        <label for="loan-book">Book</label>
+        <select id="loan-book" formControlName="bookId">
+          <option value="">Select an available book...</option>
+          @for (book of availableBooks(); track book.id) {
+            <option [value]="book.id">
+              {{ book.title }} ({{ book.availableCopies }} left)
+            </option>
+          }
+        </select>
+        @if (loanForm.controls.bookId.touched && loanForm.controls.bookId.invalid) {
+          <span class="field-error">Please select a book.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="loan-member">Member</label>
+        <select id="loan-member" formControlName="memberId">
+          <option value="">Select a member...</option>
+          @for (member of library.members(); track member.id) {
+            <option [value]="member.id">{{ member.name }} ({{ member.membershipId }})</option>
+          }
+        </select>
+        @if (loanForm.controls.memberId.touched && loanForm.controls.memberId.invalid) {
+          <span class="field-error">Please select a member.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="loan-days">Loan Duration (Days)</label>
+        <input id="loan-days" type="number" formControlName="loanDays" min="1" max="90" />
+        @if (loanForm.controls.loanDays.touched && loanForm.controls.loanDays.invalid) {
+          <span class="field-error">Enter a duration between 1 and 90 days.</span>
+        }
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Issue Book</button>
+    </div>
+  </form>
+</section>
+
+<section class="card mb-4">
+  <h3 class="card-title">Active Loans ({{ activeLoanRows().length }})</h3>
+  @if (activeLoanRows().length === 0) {
+    <p class="empty-state">All borrowed books have been returned.</p>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Book</th>
+            <th>Member</th>
+            <th>Borrowed</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (loan of activeLoanRows(); track loan.id) {
+            <tr>
+              <td><strong>{{ loan.bookTitle }}</strong></td>
+              <td>{{ loan.memberName }}</td>
+              <td class="mono">{{ loan.borrowDate }}</td>
+              <td class="mono">{{ loan.dueDate }}</td>
+              <td>
+                @if (loan.overdue) {
+                  <span class="badge badge-danger">Overdue</span>
+                } @else {
+                  <span class="badge badge-warning">Borrowed</span>
+                }
+              </td>
+              <td>
+                <button type="button" class="btn btn-success btn-sm" (click)="onReturn(loan.id)">
+                  Mark Returned
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
+
+<section class="card">
+  <h3 class="card-title">Return History ({{ returnedLoanRows().length }})</h3>
+  @if (returnedLoanRows().length === 0) {
+    <p class="empty-state">No returned books yet.</p>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Book</th>
+            <th>Member</th>
+            <th>Borrowed</th>
+            <th>Due Date</th>
+            <th>Returned</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (loan of returnedLoanRows(); track loan.id) {
+            <tr>
+              <td><strong>{{ loan.bookTitle }}</strong></td>
+              <td>{{ loan.memberName }}</td>
+              <td class="mono">{{ loan.borrowDate }}</td>
+              <td class="mono">{{ loan.dueDate }}</td>
+              <td class="mono">{{ loan.returnDate }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

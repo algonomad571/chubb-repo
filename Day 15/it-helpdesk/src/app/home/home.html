@@ -1,0 +1,22 @@
+<section class="card">
+  <h2>Welcome to IT Helpdesk Portal</h2>
+  <p>
+    This project demonstrates <strong>Role-Based Access Control (RBAC)</strong> in Angular.
+  </p>
+
+  <ul class="roles-list">
+    <li>
+      <strong>Admin (<code>demo-admin</code>):</strong>
+      Can view <em>all</em> tickets (open &amp; resolved), resolve tickets, and access the Admin Console.
+    </li>
+    <li>
+      <strong>User (<code>demo-user</code>):</strong>
+      Can only view <em>their own open</em> tickets and cannot access the Admin Console.
+    </li>
+  </ul>
+
+  <div class="actions">
+    <a routerLink="/login" class="btn">Login (Simulated Session)</a>
+    <a routerLink="/dashboard/tickets" class="btn btn-outline">Open Dashboard</a>
+  </div>
+</section>

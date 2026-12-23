@@ -1,0 +1,101 @@
+<div class="page-header">
+  <div>
+    <h2 class="page-title">Dashboard</h2>
+    <p class="page-subtitle">Overview of your library catalog, members, and active loans.</p>
+  </div>
+  <div class="actions-cell">
+    <a routerLink="/books" class="btn btn-secondary">Manage Books</a>
+    <a routerLink="/loans" class="btn btn-primary">Issue / Return Book</a>
+  </div>
+</div>
+
+<section class="grid-stats" aria-label="Library statistics">
+  <div class="stat-card">
+    <div class="stat-label">Total Titles</div>
+    <div class="stat-value">{{ library.totalBooks() }}</div>
+    <div class="stat-hint">{{ library.totalCopies() }} total copies</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-label">Available Copies</div>
+    <div class="stat-value">{{ library.availableCopies() }}</div>
+    <div class="stat-hint">{{ library.borrowedCopies() }} currently borrowed</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-label">Registered Members</div>
+    <div class="stat-value">{{ library.totalMembers() }}</div>
+    <div class="stat-hint">Active library patrons</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-label">Active Loans</div>
+    <div class="stat-value">{{ library.activeBorrowsCount() }}</div>
+    <div class="stat-hint">
+      @if (library.overdueBorrows().length > 0) {
+        <span class="overdue-text">{{ library.overdueBorrows().length }} overdue</span>
+      } @else {
+        All loans on time
+      }
+    </div>
+  </div>
+</section>
+
+<div class="dashboard-grid">
+  <section class="card">
+    <h3 class="card-title">Active Loans</h3>
+    @if (recentActiveLoans().length === 0) {
+      <p class="empty-state">No books are currently borrowed.</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Book</th>
+              <th>Member</th>
+              <th>Due Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (loan of recentActiveLoans(); track loan.id) {
+              <tr>
+                <td><strong>{{ loan.bookTitle }}</strong></td>
+                <td>{{ loan.memberName }}</td>
+                <td class="mono">{{ loan.dueDate }}</td>
+                <td>
+                  @if (loan.overdue) {
+                    <span class="badge badge-danger">Overdue</span>
+                  } @else {
+                    <span class="badge badge-success">On Time</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+
+  <section class="card">
+    <h3 class="card-title">Catalog by Category</h3>
+    @if (categories().length === 0) {
+      <p class="empty-state">No books in the catalog yet.</p>
+    } @else {
+      <ul class="category-list">
+        @for (item of categories(); track item.category) {
+          <li class="category-row">
+            <div>
+              <span class="badge badge-primary">{{ item.category }}</span>
+            </div>
+            <div class="category-meta">
+              <strong>{{ item.copies }}</strong> copies
+              <span class="text-muted">({{ item.count }} {{ item.count === 1 ? 'title' : 'titles' }})</span>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</div>

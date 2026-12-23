@@ -1,0 +1,42 @@
+<section class="details-card">
+  <a routerLink="/dashboard/tickets" class="back-link">← Back to Tickets</a>
+
+  @if (ticket(); as t) {
+    <div class="header-row">
+      <h3>Ticket #{{ t.id }} — {{ t.issue }}</h3>
+      <span class="status" [class]="t.status.toLowerCase()">{{ t.status }}</span>
+    </div>
+
+    <dl class="meta-grid">
+      <div>
+        <dt>Department</dt>
+        <dd>{{ t.department }}</dd>
+      </div>
+      <div>
+        <dt>Priority</dt>
+        <dd>{{ t.priority }}</dd>
+      </div>
+      <div>
+        <dt>Created By</dt>
+        <dd>{{ t.createdBy }}</dd>
+      </div>
+      <div>
+        <dt>Status</dt>
+        <dd>{{ t.status }}</dd>
+      </div>
+    </dl>
+
+    <div class="description">
+      <h4>Description</h4>
+      <p>{{ t.description }}</p>
+    </div>
+
+    @if (auth.isAdmin() && t.status === 'Open') {
+      <button type="button" class="btn-resolve" (click)="markResolved(t.id)">
+        Mark as Resolved (Admin Only)
+      </button>
+    }
+  } @else {
+    <p class="not-found">Ticket not found or you do not have permission to view it.</p>
+  }
+</section>

@@ -1,0 +1,29 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">LM</div>
+      <div>
+        <h1 class="brand-title">{{ title() }}</h1>
+        <p class="brand-sub">Catalog &amp; Loans</p>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Primary">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link"
+      >
+        Dashboard
+      </a>
+      <a routerLink="/books" routerLinkActive="active" class="nav-link">Books</a>
+      <a routerLink="/members" routerLinkActive="active" class="nav-link">Members</a>
+      <a routerLink="/loans" routerLinkActive="active" class="nav-link">Loans</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>

@@ -1,0 +1,64 @@
+<section class="tickets">
+  <h3>Support Tickets</h3>
+
+  <div class="filters">
+    <label for="priority-filter">Priority:</label>
+    <select
+      id="priority-filter"
+      [value]="selectedPriority()"
+      (change)="onPriorityChange($any($event.target).value)"
+    >
+      <option value="All">All</option>
+      <option value="High">High</option>
+      <option value="Medium">Medium</option>
+      <option value="Low">Low</option>
+    </select>
+
+    @if (!auth.isAdmin()) {
+      <span class="scope-note">Showing only your open tickets</span>
+    } @else {
+      <span class="scope-note scope-admin">Showing all tickets (Admin view)</span>
+    }
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Issue</th>
+          <th>Department</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (ticket of filteredTickets(); track ticket.id) {
+          <tr>
+            <td>{{ ticket.id }}</td>
+            <td>{{ ticket.issue }}</td>
+            <td>{{ ticket.department }}</td>
+            <td>
+              <span class="priority" [class]="ticket.priority.toLowerCase()">
+                {{ ticket.priority }}
+              </span>
+            </td>
+            <td>
+              <span class="status" [class]="ticket.status.toLowerCase()">
+                {{ ticket.status }}
+              </span>
+            </td>
+            <td>
+              <a [routerLink]="['/dashboard/tickets', ticket.id]">View Details</a>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="empty">No tickets match your current role and filter.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

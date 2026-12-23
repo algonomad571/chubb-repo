@@ -1,0 +1,47 @@
+h3 {
+  margin: 0 0 0.4rem;
+}
+
+.subtitle {
+  margin: 0 0 1.25rem;
+  color: #475569;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.stat-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.label {
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.value {
+  font-size: 1.9rem;
+  color: #0f172a;
+}
+
+.value.open {
+  color: #1d4ed8;
+}
+
+.value.resolved {
+  color: #16a34a;
+}
+
+.value.high {
+  color: #b91c1c;
+}

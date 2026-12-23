@@ -1,0 +1,55 @@
+<section class="card">
+  <h1>Admin Console</h1>
+  <p class="badge">Admin Only — Protected by authGuard &amp; adminGuard</p>
+  <p class="subtitle">
+    Signed in as <strong>{{ auth.username() }}</strong> ({{ auth.role() }}).
+  </p>
+
+  <div class="controls">
+    <button type="button" class="btn" (click)="approveAllPayroll()">
+      Approve Pending Payroll
+    </button>
+    <button type="button" class="btn btn-outline" (click)="toggleMaintenance()">
+      {{ maintenanceMode() ? 'Disable' : 'Enable' }} Maintenance Mode
+    </button>
+  </div>
+
+  @if (statusMessage()) {
+    <p class="status">{{ statusMessage() }}</p>
+  }
+
+  <h2>User Management</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Username</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Admin Controls</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (user of users(); track user.username) {
+        <tr>
+          <td>{{ user.name }}</td>
+          <td>{{ user.username }}</td>
+          <td>
+            <span class="pill" [class.pill-admin]="user.role === 'admin'">
+              {{ user.role }}
+            </span>
+          </td>
+          <td>{{ user.active ? 'Active' : 'Suspended' }}</td>
+          <td class="actions">
+            <button type="button" class="btn-sm" (click)="toggleRole(user.username)">
+              Toggle Role
+            </button>
+            <button type="button" class="btn-sm btn-danger" (click)="toggleStatus(user.username)">
+              {{ user.active ? 'Suspend' : 'Activate' }}
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

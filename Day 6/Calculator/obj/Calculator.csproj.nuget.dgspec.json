@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "c:\\Users\\muskan srivastav\\Desktop\\Chubb\\Day 6\\Calculator\\Calculator.csproj": {}
+    "C:\\Users\\muskan srivastav\\Desktop\\Chubb\\Day 4\\chubb-repo\\Day 6\\Calculator\\Calculator.csproj": {}
   },
   "projects": {
-    "c:\\Users\\muskan srivastav\\Desktop\\Chubb\\Day 6\\Calculator\\Calculator.csproj": {
+    "C:\\Users\\muskan srivastav\\Desktop\\Chubb\\Day 4\\chubb-repo\\Day 6\\Calculator\\Calculator.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\Users\\muskan srivastav\\Desktop\\Chubb\\Day 6\\Calculator\\Calculator.csproj",
+        "projectUniqueName": "C:\\Users\\muskan srivastav\\Desktop\\Chubb\\Day 4\\chubb-repo\\Day 6\\Calculator\\Calculator.csproj",
         "projectName": "Calculator",
-        "projectPath": "c:\\Users\\muskan srivastav\\Desktop\\Chubb\\Day 6\\Calculator\\Calculator.csproj",
+        "projectPath": "C:\\Users\\muskan srivastav\\Desktop\\Chubb\\Day 4\\chubb-repo\\Day 6\\Calculator\\Calculator.csproj",
         "packagesPath": "C:\\Users\\muskan srivastav\\.nuget\\packages\\",
-        "outputPath": "c:\\Users\\muskan srivastav\\Desktop\\Chubb\\Day 6\\Calculator\\obj\\",
+        "outputPath": "C:\\Users\\muskan srivastav\\Desktop\\Chubb\\Day 4\\chubb-repo\\Day 6\\Calculator\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\muskan srivastav\\AppData\\Roaming\\NuGet\\NuGet.Config"

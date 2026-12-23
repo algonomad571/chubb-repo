@@ -1,0 +1,92 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f8fafc;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #0f172a;
+}
+
+.shell {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.topbar {
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.topbar h1 {
+  margin: 0 0 0.65rem;
+  font-size: 1.9rem;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.nav a {
+  color: #4338ca;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.nav a.active {
+  color: #1e1b4b;
+  font-weight: 700;
+}
+
+.sep {
+  color: #94a3b8;
+}
+
+.logout-btn {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background: #cbd5e1;
+}
+
+.session-meta p {
+  margin: 0.25rem 0;
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+.session-meta code {
+  background: #e2e8f0;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.role-badge.admin {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.main {
+  min-height: 300px;
+}

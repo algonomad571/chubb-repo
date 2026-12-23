@@ -1,0 +1,19 @@
+<section class="login-card">
+  <h2>Sign In (Simulated RBAC Session)</h2>
+  <p class="subtitle">Choose a role to see how ticket visibility and route guards change.</p>
+
+  <div class="role-buttons">
+    <button type="button" class="btn btn-admin" (click)="loginAsAdmin()">
+      Login as Admin (demo-admin)
+    </button>
+
+    <button type="button" class="btn btn-user" (click)="loginAsUser()">
+      Login as User (demo-user)
+    </button>
+  </div>
+
+  <div class="info">
+    <p><strong>demo-admin</strong> → sees all tickets + Admin Console.</p>
+    <p><strong>demo-user</strong> → sees only their own open tickets; blocked from Admin Console.</p>
+  </div>
+</section>
