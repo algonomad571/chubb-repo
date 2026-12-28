@@ -1,0 +1,44 @@
+@model List<VehicleManagement.Models.Vehicle>
+
+@{
+    ViewData["Title"] = "Vehicles Above ₹200,000";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-3">Vehicles Priced Above &#8377;200,000</h1>
+    <p class="text-muted">Filtered using LINQ (<code>.Where(v =&gt; v.Price &gt; 200000)</code>).</p>
+
+    <div class="mb-3">
+        <span class="badge bg-success fs-6">Total Vehicles: @Model.Count</span>
+    </div>
+
+    <table class="table table-bordered table-striped mt-2">
+        <thead class="table-light">
+            <tr>
+                <th>Id</th>
+                <th>Brand</th>
+                <th>ModelName</th>
+                <th>ManufacturingYear</th>
+                <th>Price (&#8377;)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var vehicle in Model)
+            {
+                <tr>
+                    <td>@vehicle.Id</td>
+                    <td>@vehicle.Brand</td>
+                    <td>@vehicle.ModelName</td>
+                    <td>@vehicle.ManufacturingYear</td>
+                    <td>&#8377;@vehicle.Price.ToString("N0")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="mt-3">
+        <a asp-controller="Vehicle" asp-action="Index" class="btn btn-outline-primary">
+            &larr; Back to All Vehicles
+        </a>
+    </div>
+</div>

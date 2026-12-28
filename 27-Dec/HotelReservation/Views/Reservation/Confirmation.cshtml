@@ -1,0 +1,82 @@
+@{
+    ViewData["Title"] = "Reservation Confirmation";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-3">Hotel Reservation Confirmation</h1>
+    <p class="text-muted">
+        Demonstrates how <code>TempData</code>, <code>ViewData</code>, and <code>ViewBag</code> behave across a
+        <code>RedirectToAction</code> and page refreshes.
+    </p>
+
+    <h4 class="mt-4">1. After Redirect (Initial Check)</h4>
+    <table class="table table-bordered table-striped mt-2" style="max-width: 750px;">
+        <thead class="table-light">
+            <tr>
+                <th>Storage</th>
+                <th>Key / Property</th>
+                <th>Value</th>
+                <th>Status After Redirect</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>TempData</code></td>
+                <td><code>ConfirmationMessage</code></td>
+                <td>@(ViewBag.NormalTempData ?? "Not available (cleared on refresh)")</td>
+                <td>
+                    @if (ViewBag.NormalTempData != null)
+                    {
+                        <span class="badge bg-success">Retained</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">Cleared</span>
+                    }
+                </td>
+            </tr>
+            <tr>
+                <td><code>ViewData</code></td>
+                <td><code>HotelName</code></td>
+                <td>@(ViewData["HotelName"] ?? "null (lost after redirect)")</td>
+                <td><span class="badge bg-danger">Lost</span></td>
+            </tr>
+            <tr>
+                <td><code>ViewBag</code></td>
+                <td><code>RoomType</code></td>
+                <td>@(ViewBag.RoomType ?? "null (lost after redirect)")</td>
+                <td><span class="badge bg-danger">Lost</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h4 class="mt-4">2. Retaining TempData Across Refreshes</h4>
+    <div class="card mb-3" style="max-width: 750px;">
+        <div class="card-body">
+            <h5 class="card-title">Using <code>TempData.Peek("PeekMessage")</code></h5>
+            <p class="card-text">
+                @(ViewBag.PeekedTempData ?? "Not available — click Book Again to reset.")
+            </p>
+            <small class="text-muted">Reads the value without marking it for deletion, so it stays across refreshes.</small>
+        </div>
+    </div>
+
+    <div class="card mb-3" style="max-width: 750px;">
+        <div class="card-body">
+            <h5 class="card-title">Using <code>TempData.Keep("KeepMessage")</code></h5>
+            <p class="card-text">
+                @(ViewBag.KeptTempData ?? "Not available — click Book Again to reset.")
+            </p>
+            <small class="text-muted">Reads the value normally and then calls <code>TempData.Keep("KeepMessage")</code> to preserve it for the next request.</small>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        <a asp-controller="Reservation" asp-action="Book" class="btn btn-primary">
+            Book Again (Triggers Redirect)
+        </a>
+        <a asp-controller="Reservation" asp-action="Confirmation" class="btn btn-outline-secondary">
+            Refresh Confirmation Page
+        </a>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+@{
+    ViewData["Title"] = "Movie Recommendations";
+    var movies = ViewBag.RecommendedMovies as List<string> ?? new List<string>();
+}
+
+<div class="container mt-4">
+    <h1 class="mb-3">Movie Recommendations</h1>
+    <p class="text-muted">List of five movies passed from <code>MovieController.Recommendations</code> using <code>ViewBag</code>.</p>
+
+    <div class="alert alert-secondary mt-3" style="max-width: 600px;">
+        <strong>Retrieving ViewData using ViewBag:</strong>
+        Recommendations based on <strong>@ViewBag.BasedOnMovie</strong>
+    </div>
+
+    <ul class="list-group mt-3" style="max-width: 600px;">
+        @for (int i = 0; i < movies.Count; i++)
+        {
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>@movies[i]</span>
+                <span class="badge bg-primary rounded-pill">#@(i + 1)</span>
+            </li>
+        }
+    </ul>
+
+    <div class="mt-4">
+        <a asp-controller="Movie" asp-action="Index" class="btn btn-outline-primary">
+            &larr; Back to Movie Information
+        </a>
+    </div>
+</div>
