@@ -1,0 +1,42 @@
+<section class="contact-grid">
+  <div class="card">
+    <h1>Contact Us</h1>
+    <p>Have a question about the Employee Portal? Reach out using the details or form.</p>
+    <ul class="details">
+      <li><strong>Email:</strong> support&#64;company.com</li>
+      <li><strong>Phone:</strong> +91 98765 43210</li>
+      <li><strong>Office:</strong> Bengaluru, India</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Send a Message</h2>
+
+    @if (submitted()) {
+      <div class="success-banner">
+        Thanks for reaching out! Your message has been recorded.
+      </div>
+    }
+
+    <form #contactForm="ngForm" (ngSubmit)="onSubmit()">
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" [(ngModel)]="name" required />
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" [(ngModel)]="email" required email />
+      </div>
+
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" [(ngModel)]="message" required></textarea>
+      </div>
+
+      <button class="btn btn-primary" type="submit" [disabled]="contactForm.invalid">
+        Send Message
+      </button>
+    </form>
+  </div>
+</section>

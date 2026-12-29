@@ -1,0 +1,56 @@
+@model EmployeeRegistration.Models.Employee
+
+@{
+    ViewData["Title"] = "Employee Registration";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <h1 class="mb-3">Employee Registration</h1>
+    <p class="text-muted">Fill in the employee details below. Both client-side and server-side validation are enabled.</p>
+
+    <form asp-controller="Employee" asp-action="Register" method="post" class="mt-3">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="Id" class="form-label"></label>
+            <input asp-for="Id" class="form-control" placeholder="Enter ID (1 - 9999)" />
+            <span asp-validation-for="Id" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" placeholder="Enter full name (3 - 50 characters)" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" placeholder="Enter email address" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Department" class="form-label"></label>
+            <input asp-for="Department" class="form-control" placeholder="Enter department" />
+            <span asp-validation-for="Department" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Experience" class="form-label">Experience (Years)</label>
+            <input asp-for="Experience" class="form-control" placeholder="Enter years of experience (0 - 40)" />
+            <span asp-validation-for="Experience" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Salary" class="form-label"></label>
+            <input asp-for="Salary" class="form-control" placeholder="Enter salary (15000 - 500000)" />
+            <span asp-validation-for="Salary" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Register Employee</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

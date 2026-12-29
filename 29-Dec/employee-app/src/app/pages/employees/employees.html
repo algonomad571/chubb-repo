@@ -1,0 +1,43 @@
+<section class="page-header">
+  <div>
+    <h1>Employees</h1>
+    <p>Data loaded from <code>GET http://localhost:5150/api/employees</code></p>
+  </div>
+  <button class="btn btn-primary" type="button" (click)="loadEmployees()">Refresh</button>
+</section>
+
+@if (loading()) {
+  <div class="status-box">Loading employees...</div>
+} @else if (errorMessage()) {
+  <div class="status-box error">
+    <strong>API not ready yet:</strong>
+    <p>{{ errorMessage() }}</p>
+  </div>
+} @else if (employees().length === 0) {
+  <div class="status-box">No employees returned by the API.</div>
+} @else {
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Department</th>
+          <th>Email</th>
+          <th>Salary</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (employee of employees(); track employee.id) {
+          <tr>
+            <td>{{ employee.id }}</td>
+            <td>{{ employee.name }}</td>
+            <td>{{ employee.department }}</td>
+            <td>{{ employee.email }}</td>
+            <td>{{ employee.salary | currency:'USD':'symbol':'1.0-0' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
