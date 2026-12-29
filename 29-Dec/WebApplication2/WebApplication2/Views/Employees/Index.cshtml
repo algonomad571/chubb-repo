@@ -1,0 +1,36 @@
+@model IEnumerable<WebApplication2.Models.Employee>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>FirstName</th>
+            <th>LastName</th>
+            <th>Salary</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var employee in Model)
+{
+        <tr>
+            <td>@Html.DisplayFor(_ => employee.FirstName)</td>
+            <td>@Html.DisplayFor(_ => employee.LastName)</td>
+            <td>@Html.DisplayFor(_ => employee.Salary)</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@employee.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@employee.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@employee.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
